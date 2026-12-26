@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#11110f">
+<title>LUXE WELL</title>
+<style>
+:root{--bg:#11110f;--panel:#1b1b18;--ink:#f4f0e7;--muted:#aaa596;--gold:#c7ad75;--line:#39372f;--soft:#24231f}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#29251c 0,transparent 34%),var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+.wrap{max-width:980px;margin:auto;padding:26px 18px 60px}.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:18px}.brand{letter-spacing:.24em;font-size:13px;color:var(--gold)}.sub{color:var(--muted);font-size:12px}
+h1{font-size:clamp(26px,5vw,42px);font-weight:500;letter-spacing:.04em;margin:34px 0 4px}h2{font-size:18px;font-weight:500;margin:0 0 14px}.lead{color:var(--muted);margin:0 0 26px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}.card{background:linear-gradient(145deg,#20201c,#181815);border:1px solid var(--line);border-radius:18px;padding:20px;min-width:0}.wide{grid-column:1/-1}
+label{display:block;color:var(--muted);font-size:13px;margin:12px 0 5px}input,textarea,button{font:inherit}input,textarea{width:100%;background:#10100e;color:var(--ink);border:1px solid #4b473c;border-radius:10px;padding:11px}input[type=file]{padding:8px}textarea{min-height:76px;resize:vertical}
+button{background:var(--gold);color:#17150f;border:0;border-radius:999px;padding:10px 17px;font-weight:600;cursor:pointer;margin-top:12px}button.secondary{background:transparent;color:var(--gold);border:1px solid var(--gold)}button.danger{background:transparent;color:#e2a39a;border:1px solid #80544c}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.muted{color:var(--muted);font-size:13px}.metric{font-size:28px;color:var(--gold);font-variant-numeric:tabular-nums}.entry{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding:12px 0}.entry small{color:var(--muted)}.preview{max-width:100%;max-height:190px;border-radius:12px;display:none;margin-top:10px}.chart{width:100%;height:220px;background:#11110e;border-radius:12px;border:1px solid var(--line)}.note{border-left:2px solid var(--gold);padding:8px 12px;color:var(--muted);font-size:13px}.vital-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}.vital{background:#11110e;border:1px solid var(--line);border-radius:13px;padding:13px;min-width:0}.vital strong{display:block;color:var(--gold);font-size:22px;font-variant-numeric:tabular-nums}.vital span{font-size:12px;color:var(--muted)}.vital.pulse-in{animation:pulseIn .65s ease both}@keyframes pulseIn{0%{opacity:.35;transform:translateY(9px) scale(.98)}65%{opacity:1;transform:translateY(-2px) scale(1.01)}100%{opacity:1;transform:translateY(0) scale(1)}}.trend{display:inline-block;color:var(--gold);font-size:12px;margin-top:5px;animation:fadeUp .7s ease both}@keyframes fadeUp{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}@media(max-width:650px){.vital-grid{grid-template-columns:1fr 1fr}}.hide{display:none!important}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.wide{grid-column:auto}.wrap{padding:18px 13px 45px}}
+
+.vital-chart-wrap{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.vital-chart{width:100%;height:170px;background:#11110e;border:1px solid var(--line);border-radius:12px;display:block;margin-top:8px}
+.chart-controls{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chart-controls button{margin-top:0;padding:7px 13px;font-size:12px}
+.chart-controls button.active{background:var(--gold);color:#17150f}
+.chart-caption{color:var(--muted);font-size:12px;margin-top:5px}
+
+</style>
+
+<meta name="theme-color" content="#11110f">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="LUXE WELL">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icons/icon-180.png">
+
+</head>
+<body><main class="wrap">
+<header class="top"><div><div class="brand">LUXE WELL</div><div class="sub">WELLNESS JOURNAL</div></div><div class="sub">PRIVATE · THIS DEVICE</div></header>
+<h1>自分のペースで、健やかに。</h1><p class="lead">数字だけでなく、日々のコンディションや習慣を記録するウェルネスノート。</p>
+<div class="grid">
+<section class="card"><h2>今日のチェックイン</h2>
+<label for="mood">今日の気分</label><select id="mood" style="width:100%;background:#10100e;color:#f4f0e7;border:1px solid #4b473c;border-radius:10px;padding:11px"><option>選択してください</option><option>とても良い</option><option>まあまあ</option><option>少し疲れた</option><option>ゆっくり過ごしたい</option></select>
+<label for="habit">今日できたこと・気づき</label><textarea id="habit" placeholder="例：水分をこまめにとれた、よく眠れた"></textarea><button id="saveCheck">チェックインを保存</button><p id="checkMsg" class="muted"></p></section>
+<section class="card"><h2>体重の記録（任意）</h2><p class="muted">記録するかどうかは自由です。数値で健康や価値が決まるわけではありません。</p>
+<label for="date">日付</label><input id="date" type="date"><label for="weight">数値（kg）</label><input id="weight" type="number" min="1" max="500" step=".1" placeholder="例：入力は任意">
+<label for="memo">メモ</label><textarea id="memo" placeholder="体調や生活のメモ（任意）"></textarea><button id="saveWeight">記録する</button><p id="weightMsg" class="muted"></p></section>
+<section class="card"><h2>血圧・脈拍の記録</h2>
+<p class="muted">測定した値をそのまま記録する欄です。数値だけで健康状態を判断しないでください。</p>
+<label for="vitalDate">測定日</label><input id="vitalDate" type="date">
+<label for="systolic">最高血圧（mmHg）</label><input id="systolic" type="number" min="40" max="300" placeholder="例：120">
+<label for="diastolic">最低血圧（mmHg）</label><input id="diastolic" type="number" min="20" max="200" placeholder="例：80">
+<label for="pulse">脈拍（回/分）</label><input id="pulse" type="number" min="20" max="250" placeholder="例：72">
+<label for="vitalMemo">メモ（任意）</label><textarea id="vitalMemo" placeholder="例：測定時の状況、運動後かどうかなど"></textarea>
+<button id="saveVital">血圧・脈拍を保存</button><p id="vitalMsg" class="muted"></p>
+<div class="vital-grid" id="vitalSummary">
+<div class="vital"><span>最高血圧</span><strong id="latestSys">—</strong><span>mmHg</span></div>
+<div class="vital"><span>最低血圧</span><strong id="latestDia">—</strong><span>mmHg</span></div>
+<div class="vital"><span>脈拍</span><strong id="latestPulse">—</strong><span>回/分</span></div>
+</div><p id="vitalTrend" class="trend">記録すると直近の変化をアニメーション表示します。</p>
+<div id="vitalEntries" style="margin-top:12px"></div>
+<div class="vital-chart-wrap">
+<h2>血圧・脈拍の推移</h2><p class="muted">日別は測定値、週別はその週の平均値です。</p>
+<div class="chart-controls" id="periodControls">
+<button type="button" class="active" data-period="daily">日別</button>
+<button type="button" class="secondary" data-period="weekly">週別</button></div>
+<strong>血圧（mmHg）</strong><canvas id="bpChart" class="vital-chart" width="900" height="170"></canvas>
+<p class="chart-caption" id="bpCaption">2件以上の記録で推移を表示します。</p>
+<div class="vital-chart-wrap"><strong>脈拍（回/分）</strong>
+<canvas id="pulseChart" class="vital-chart" width="900" height="170"></canvas>
+<p class="chart-caption" id="pulseCaption">2件以上の記録で推移を表示します。</p></div></div></section>
+<section class="card"><h2>写真から記録を補助</h2><p class="muted">写真はこの画面内でプレビューするだけです。自動読み取りは未搭載のため、表示された数値を確認して手入力してください。</p>
+<label for="scalePhoto">体重計の写真（任意）</label><input id="scalePhoto" type="file" accept="image/*"><img id="photoPreview" class="preview" alt="選択した写真のプレビュー"><p class="muted">写真データは保存・送信しません。画面を閉じるとプレビューは消えます。</p></section>
+<section class="card"><h2>食事・コンディションメモ</h2><p class="muted">カロリー計算や食事制限ではなく、食事のバランスや体調を振り返る欄です。</p>
+<label for="meal">食べたもの・気づいたこと</label><textarea id="meal" placeholder="例：主食・主菜・副菜を食べた／食事を楽しめた"></textarea><button id="saveMeal" class="secondary">メモを保存</button><p id="mealMsg" class="muted"></p></section>
+<section class="card wide"><h2>記録の推移</h2><p class="muted">記録が2件以上ある場合に表示します。目標値や評価は表示しません。</p><canvas id="chart" class="chart" width="900" height="220"></canvas><div id="entries" style="margin-top:12px"></div><button id="clear" class="danger">この端末の記録をすべて削除</button></section>
+<section class="card wide"><h2>プライバシーについて</h2><div class="note">この試作版は、記録をブラウザのローカルストレージに保存します。血圧・脈拍を含む記録もサーバー送信・アカウント同期・AI解析は行いません。同じブラウザでも、サイトデータの削除やプライベートブラウズ終了で記録が消える場合があります。共有端末では利用に注意してください。</div></section>
+</div><p class="sub" style="text-align:center;margin-top:28px">LUXE WELL · PROTOTYPE</p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+const key='luxewell.v2';
+let state=JSON.parse(localStorage.getItem(key)||'{"weights":[],"checks":[],"meals":[],"vitals":[]}');
+if(!state.vitals) state.vitals=[];
+const save=()=>localStorage.setItem(key,JSON.stringify(state));
+$('date').value=new Date().toISOString().slice(0,10);
+$('saveWeight').onclick=()=>{
+ const date=$('date').value, value=parseFloat($('weight').value);
+ if(!date||!Number.isFinite(value)||value<=0){$('weightMsg').textContent='日付と正しい数値を入力してください。';return}
+ state.weights=state.weights.filter(x=>x.date!==date);
+ state.weights.push({date,value,memo:$('memo').value.trim()});state.weights.sort((a,b)=>a.date.localeCompare(b.date));save();$('weightMsg').textContent='この端末に保存しました。';$('weight').value='';$('memo').value='';render();
+};
+$('saveCheck').onclick=()=>{state.checks.push({date:new Date().toISOString(),mood:$('mood').value,habit:$('habit').value.trim()});save();$('checkMsg').textContent='チェックインを保存しました。';$('habit').value=''};
+$('saveMeal').onclick=()=>{if(!$('meal').value.trim()){$('mealMsg').textContent='メモを入力してください。';return}state.meals.push({date:new Date().toISOString(),text:$('meal').value.trim()});save();$('mealMsg').textContent='この端末に保存しました。';$('meal').value=''};
+$('vitalDate').value=new Date().toISOString().slice(0,10);
+$('saveVital').onclick=()=>{
+ const date=$('vitalDate').value, sys=Number($('systolic').value), dia=Number($('diastolic').value), pulse=Number($('pulse').value);
+ if(!date||!sys||!dia||!pulse||sys<40||sys>300||dia<20||dia>200||pulse<20||pulse>250||sys<=dia){
+  $('vitalMsg').textContent='日付と各数値を確認してください。最高血圧は最低血圧より大きい値を入力してください。';return;
+ }
+ state.vitals=state.vitals.filter(x=>x.date!==date);
+ state.vitals.push({date,sys,dia,pulse,memo:$('vitalMemo').value.trim()});
+ state.vitals.sort((a,b)=>a.date.localeCompare(b.date));save();
+ $('vitalMsg').textContent='この端末に保存しました。';
+ $('systolic').value='';$('diastolic').value='';$('pulse').value='';$('vitalMemo').value='';
+ renderVitals(true);
+};
+$('scalePhoto').onchange=e=>{const f=e.target.files[0];if(!f)return;const url=URL.createObjectURL(f);$('photoPreview').src=url;$('photoPreview').style.display='block'};
+$('clear').onclick=()=>{if(confirm('このブラウザに保存されたLUXE WELLの記録をすべて削除しますか？')){state={weights:[],checks:[],meals:[],vitals:[]};save();render()}};
+function render(){
+ renderVitals(false);
+ const list=$('entries');list.innerHTML='';
+ [...state.weights].reverse().forEach(x=>{const d=document.createElement('div');d.className='entry';const left=document.createElement('div');const strong=document.createElement('strong');strong.textContent=x.date+' · '+x.value.toFixed(1)+' kg';const small=document.createElement('small');small.textContent=x.memo||'メモなし';left.append(strong,document.createElement('br'),small);const b=document.createElement('button');b.className='secondary';b.textContent='削除';b.onclick=()=>{state.weights=state.weights.filter(y=>y.date!==x.date);save();render()};d.append(left,b);list.append(d)});
+ draw();
+}
+function renderVitals(animate){
+ const a=state.vitals||[], latest=a[a.length-1];
+ ['latestSys','latestDia','latestPulse'].forEach((id,i)=>{
+  const el=$(id);el.textContent=latest?[latest.sys,latest.dia,latest.pulse][i]:'—';
+  el.parentElement.classList.toggle('pulse-in',!!animate);
+  if(animate){void el.parentElement.offsetWidth;el.parentElement.classList.add('pulse-in');}
+ });
+ const trend=$('vitalTrend');
+ if(a.length>=2){
+  const prev=a[a.length-2];
+  const delta=(n,p)=>n===p?'変化なし':(n>p?'前回より増加':'前回より減少');
+  trend.textContent='前回の記録との比較：最高血圧 '+delta(latest.sys,prev.sys)+' / 最低血圧 '+delta(latest.dia,prev.dia)+' / 脈拍 '+delta(latest.pulse,prev.pulse)+'（数値の変化を示すだけで、良否の判定ではありません）';
+ } else trend.textContent='比較できる記録が増えると、前回との差を表示します。';
+ const list=$('vitalEntries');list.innerHTML='';
+ [...a].reverse().forEach(x=>{
+  const d=document.createElement('div');d.className='entry';
+  const left=document.createElement('div'),strong=document.createElement('strong'),small=document.createElement('small');
+  strong.textContent=x.date+' · '+x.sys+'/'+x.dia+' mmHg · 脈拍 '+x.pulse+' 回/分';
+  small.textContent=x.memo||'メモなし';left.append(strong,document.createElement('br'),small);
+  const b=document.createElement('button');b.className='secondary';b.textContent='削除';
+  b.onclick=()=>{state.vitals=state.vitals.filter(y=>y.date!==x.date);save();renderVitals(true)};
+  d.append(left,b);list.append(d);
+ });
+ renderVitalCharts();
+}
+
+let vitalPeriod='daily';
+document.querySelectorAll('[data-period]').forEach(btn=>btn.addEventListener('click',()=>{
+ vitalPeriod=btn.dataset.period;
+ document.querySelectorAll('[data-period]').forEach(b=>b.classList.toggle('active',b===btn));
+ renderVitalCharts();
+}));
+function weekStart(dateString){
+ const d=new Date(dateString+'T12:00:00');d.setDate(d.getDate()-((d.getDay()+6)%7));return d.toISOString().slice(0,10);
+}
+function vitalChartData(){
+ const records=[...(state.vitals||[])].sort((a,b)=>a.date.localeCompare(b.date));
+ if(vitalPeriod==='daily')return records.map(x=>({label:x.date.slice(5),sys:x.sys,dia:x.dia,pulse:x.pulse}));
+ const buckets={};
+ records.forEach(x=>{const k=weekStart(x.date);if(!buckets[k])buckets[k]={label:k.slice(5),sys:[],dia:[],pulse:[]};buckets[k].sys.push(x.sys);buckets[k].dia.push(x.dia);buckets[k].pulse.push(x.pulse);});
+ return Object.values(buckets).map(b=>({label:b.label,sys:b.sys.reduce((a,v)=>a+v,0)/b.sys.length,dia:b.dia.reduce((a,v)=>a+v,0)/b.dia.length,pulse:b.pulse.reduce((a,v)=>a+v,0)/b.pulse.length}));
+}
+function drawVital(canvasId,captionId,keys,unit){
+ const c=$(canvasId),ctx=c.getContext('2d'),w=c.width,h=c.height,data=vitalChartData();ctx.clearRect(0,0,w,h);
+ const l=48,r=18,t=16,b=34,pw=w-l-r,ph=h-t-b;ctx.strokeStyle='#39372f';ctx.fillStyle='#aaa596';ctx.font='12px sans-serif';
+ for(let i=0;i<4;i++){const y=t+i*ph/3;ctx.beginPath();ctx.moveTo(l,y);ctx.lineTo(w-r,y);ctx.stroke();}
+ if(data.length<2){ctx.fillText('2件以上の記録が必要です',l+8,h/2);$(captionId).textContent='現在 '+data.length+' 期間分の記録があります。';return;}
+ const vals=data.flatMap(d=>keys.map(k=>d[k]));let min=Math.min(...vals),max=Math.max(...vals);if(min===max){min-=5;max+=5;}const margin=(max-min)*.15;min-=margin;max+=margin;const yv=v=>t+(max-v)/(max-min)*ph;
+ for(let i=0;i<4;i++){ctx.fillStyle='#aaa596';ctx.fillText((max-i*(max-min)/3).toFixed(0),5,t+i*ph/3+4);}
+ const colors=['#c7ad75','#8ea7a0'];
+ keys.forEach((key,j)=>{ctx.strokeStyle=colors[j];ctx.fillStyle=colors[j];ctx.lineWidth=3;ctx.beginPath();data.forEach((d,i)=>{const x=l+i*pw/(data.length-1),y=yv(d[key]);i?ctx.lineTo(x,y):ctx.moveTo(x,y);});ctx.stroke();data.forEach((d,i)=>{const x=l+i*pw/(data.length-1),y=yv(d[key]);ctx.beginPath();ctx.arc(x,y,4,0,Math.PI*2);ctx.fill();});});
+ const stride=Math.max(1,Math.ceil(data.length/7));data.forEach((d,i)=>{if(i%stride===0||i===data.length-1){const x=l+i*pw/(data.length-1);ctx.fillStyle='#aaa596';ctx.fillText(d.label,x-16,h-10);}});
+ $(captionId).textContent=(vitalPeriod==='daily'?'日別の測定値':'週別の平均値')+' · '+data.length+'期間 · '+unit;
+}
+function renderVitalCharts(){drawVital('bpChart','bpCaption',['sys','dia'],'mmHg（最高・最低）');drawVital('pulseChart','pulseCaption',['pulse'],'回/分');}
+
+function draw(){const c=$('chart'),ctx=c.getContext('2d'),w=c.width,h=c.height;ctx.clearRect(0,0,w,h);ctx.strokeStyle='#39372f';ctx.lineWidth=1;for(let i=1;i<4;i++){ctx.beginPath();ctx.moveTo(35,i*h/4);ctx.lineTo(w-20,i*h/4);ctx.stroke()}const a=state.weights;if(a.length<2){ctx.fillStyle='#aaa596';ctx.font='18px sans-serif';ctx.fillText('2件以上記録すると推移を表示します',35,115);return}const vals=a.map(x=>x.value),min=Math.min(...vals)-1,max=Math.max(...vals)+1;ctx.strokeStyle='#c7ad75';ctx.lineWidth=3;ctx.beginPath();a.forEach((p,i)=>{const x=45+i*(w-90)/(a.length-1),y=h-30-(p.value-min)/(max-min)*(h-65);i?ctx.lineTo(x,y):ctx.moveTo(x,y)});ctx.stroke();a.forEach((p,i)=>{const x=45+i*(w-90)/(a.length-1),y=h-30-(p.value-min)/(max-min)*(h-65);ctx.fillStyle='#c7ad75';ctx.beginPath();ctx.arc(x,y,5,0,Math.PI*2);ctx.fill()})}
+render();
+</script>
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(err => console.warn('PWA setup:', err));
+  });
+}
+</script>
+
+</body></html>
